@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HoTHUB</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-logo">HoT<span>HUB.</span></div>
+    <div class="loader-line"></div>
+    <p>Loading your videos...</p>
+</div>
+
+<header class="navbar">
+    <a href="#" class="logo">✦ HoT<span>HUB.</span></a>
+
+    <button class="menu-btn" id="menuBtn">☰</button>
+
+    <nav id="nav">
+        <a href="#" class="active">Home</a>
+        <a href="#all">All</a>
+        <a href="#categories">Categories</a>
+    </nav>
+
+    <div class="search">
+        <input type="text" id="searchInput" placeholder="Search...">
+        <button><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="featured">
+
+        <div class="banner" id="banner">
+            <div class="slider" id="slider"></div>
+            <div class="slider-dots" id="sliderDots"></div>
+
+            <div class="banner-content" id="bannerFallback">
+                <span class="eyebrow">DISCOVER • WATCH • ENJOY</span>
+                <h1>Videos worth<br>your time.</h1>
+                <p>Explore fresh videos, photos and hand-picked content in one place.</p>
+                <a href="#all" class="main-btn">Explore →</a>
+            </div>
+        </div>
+
+        <div class="latest">
+            <div class="section-title">
+                <h2>Most viewed</h2>
+            </div>
+
+            <div class="feature-grid"></div>
+        </div>
+    </section>
+
+    <div class="brand-showcase" aria-hidden="true">
+        <div class="brand-sparks">
+            <i style="--x:8%;  --d:0s"></i>
+            <i style="--x:20%; --d:1.2s"></i>
+            <i style="--x:33%; --d:2.4s"></i>
+            <i style="--x:46%; --d:0.6s"></i>
+            <i style="--x:58%; --d:1.8s"></i>
+            <i style="--x:70%; --d:3s"></i>
+            <i style="--x:82%; --d:0.9s"></i>
+            <i style="--x:93%; --d:2.1s"></i>
+        </div>
+        <div class="brand-name">HoT<span>HUB.</span></div>
+        <div class="brand-tag">DISCOVER • WATCH • ENJOY</div>
+        <div class="brand-shine"></div>
+    </div>
+
+    <section class="categories" id="categories">
+        <h3>Categories</h3>
+
+        <button class="category active" data-category="all">
+            <i class="fa-solid fa-border-all"></i> All
+        </button>
+        <button class="category" data-category="hot">
+            <i class="fa-solid fa-fire"></i> Hot
+        </button>
+        <button class="category" data-category="leak">
+            <i class="fa-solid fa-droplet"></i> Leak
+        </button>
+        <button class="category" data-category="other">
+            <i class="fa-solid fa-ellipsis"></i> Other
+        </button>
+    </section>
+
+    <section class="content" id="all">
+        <div class="posts-section">
+            <div class="section-title" id="latest">
+                <h2>Latest <span id="countText"></span></h2>
+            </div>
+
+            <div class="post-grid" id="postGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-logo">HoT<span>HUB.</span></div>
+    <p>© 2026 HoTHub. All rights reserved.</p>
+</footer>
+
+<div id="lightbox">
+    <span id="lightboxClose">✕</span>
+    <div id="lightboxBody"></div>
+</div>
+
+<button id="backToTop" title="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="javascript.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | HoTHUB</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">✦ HoT<span>HUB.</span> <small class="admin-tag">ADMIN</small></a>
+    <button class="admin-btn small gray" id="logoutBtn" style="display:none">Logout</button>
+</header>
+
+<main class="admin-main">
+
+    <!-- LOGIN -->
+    <div class="admin-box login-center" id="loginBox">
+        <h2>Admin Login</h2>
+        <input type="text" id="username" placeholder="Username" autocomplete="username">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        <button class="admin-btn" id="loginBtn">Login</button>
+        <p class="admin-msg" id="loginMsg"></p>
+    </div>
+
+    <!-- PANEL -->
+    <div id="panel" style="display:none">
+
+        <div class="admin-hero">
+            <h1>Manage your content</h1>
+            <p>Upload videos &amp; photos, crop photos, pick a category, and choose what shows in "Most viewed".</p>
+        </div>
+
+        <div class="admin-box upload-box">
+            <h2>Upload</h2>
+
+            <input type="text" id="title" placeholder="Title (අවශ්‍ය නම් විතරක්)">
+
+            <label class="admin-label" for="category">Category</label>
+            <select id="category" class="admin-select">
+                <option value="hot">🔥 Hot</option>
+                <option value="leak">💧 Leak</option>
+                <option value="other" selected>Other</option>
+            </select>
+
+            <input type="file" id="file" accept="video/*,image/*">
+
+            <div class="crop-preview-wrap" id="cropPreviewWrap">
+                <img id="cropPreview" src="" alt="">
+                <button class="admin-btn small gray" id="recropBtn" type="button">✂ ආයේ crop කරන්න</button>
+            </div>
+
+            <label class="admin-check">
+                <input type="checkbox" id="featuredCheck">
+                ⭐ "Most viewed" එකට දාන්න
+            </label>
+
+            <div class="progress" id="progressWrap" style="display:none">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <button class="admin-btn" id="uploadBtn">Upload</button>
+            <p class="admin-msg" id="uploadMsg"></p>
+        </div>
+
+        <div class="section-title">
+            <h2>Uploaded items <span id="itemCount"></span></h2>
+        </div>
+
+        <div class="post-grid admin-grid" id="itemList"></div>
+
+    </div>
+</main>
+
+<footer>
+    <div class="footer-logo">HoT<span>HUB.</span></div>
+    <p>© 2026 HoTHub. All rights reserved.</p>
+</footer>
+
+<!-- CROP WINDOW -->
+<div class="crop-modal" id="cropModal">
+    <div class="crop-box">
+        <h3>✂ Photo එක crop කරන්න</h3>
+
+        <div class="crop-area">
+            <img id="cropImg" src="" alt="">
+        </div>
+
+        <div class="crop-ratios">
+            <button type="button" class="ratio-btn active" data-ratio="1.7778">16:9</button>
+            <button type="button" class="ratio-btn" data-ratio="1.3333">4:3</button>
+            <button type="button" class="ratio-btn" data-ratio="1">1:1</button>
+            <button type="button" class="ratio-btn" data-ratio="0.75">3:4</button>
+            <button type="button" class="ratio-btn" data-ratio="free">Free</button>
+        </div>
+
+        <div class="crop-actions">
+            <button type="button" class="admin-btn" id="cropApply">✔ Crop කරලා use කරන්න</button>
+            <button type="button" class="admin-btn gray" id="cropSkip">Crop නැතුව (original)</button>
+            <button type="button" class="admin-btn danger" id="cropCancel">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
